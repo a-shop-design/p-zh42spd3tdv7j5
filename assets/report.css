@@ -190,3 +190,8 @@ main { padding: 8px 0 32px; }
 .jl div { padding: 14px 0; border-top: 1px solid var(--line); }
 .jl dt { font-size: 17px; font-weight: 900; }
 .jl dd { margin: 4px 0 0; font-size: 15px; line-height: 1.8; }
+
+/* デモで「良いと思った」を押して来た人へのお礼（2026-12-22。?from=feel のときだけ出す） */
+.feel-thx { background: #fff8d6; border-bottom: 1px solid #f0e2a0; padding: 16px 0; font-size: 15px; line-height: 1.8; color: #3c3520; }
+.feel-thx b { display: block; font-size: 17px; margin-bottom: 2px; }
+.feel-thx[hidden] { display: none; }
