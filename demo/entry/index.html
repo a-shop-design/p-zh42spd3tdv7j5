@@ -53,7 +53,7 @@
 
 <section class="feel" id="feel">
   <div class="feel-in">
-    <h2>このデモ、どうでしたか？</h2>
+    <h2>当てはまる感想を<br>押してください！</h2>
     <p class="feel-lead">勝手に作ったものなので、御社に合っているか知りたくて聞いています。<br>押しても、こちらから営業の電話やメールをすることはありません。</p>
     <div class="feel-btns">
       <a data-feel="good" href="../thanks/?a=good">良いと思った</a>
@@ -63,7 +63,19 @@
     <p class="feel-small">デモ制作：A-SHOP 大瀧雄真　※ご提案用のデモで、検索には表示されません。文章・写真はイメージです。</p>
   </div>
 </section>
-<a class="feel-tab off" href="#feel">デモの感想を選ぶ</a>
+<aside class="feel-fab" aria-label="デモの感想">
+  <div class="ff-card">
+    <p class="ff-ttl">当てはまる感想を<br>押してください！</p>
+    <button type="button" class="ff-min" aria-label="小さくする">×</button>
+    <div class="ff-btns">
+      <a data-feel="good" href="../thanks/?a=good">良いと思った</a>
+      <a data-feel="other" href="../thanks/?a=other">ちょっと違うのが見たい</a>
+      <a data-feel="no" href="../thanks/?a=no">興味がない</a>
+    </div>
+    <p class="ff-note">押しても営業の連絡はしません</p>
+  </div>
+  <button type="button" class="ff-open" aria-label="デモの感想を選ぶ">感想</button>
+</aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>

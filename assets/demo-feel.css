@@ -10,7 +10,7 @@
 .feel .feel-btns a:hover { background: #1d2433; color: #fff; }
 .feel .feel-btns a[data-feel='no'] { border-color: #c5cad5; color: #5a6375; }
 .feel .feel-btns a[data-feel='no']:hover { background: #5a6375; border-color: #5a6375; color: #fff; }
-.feel :focus-visible, .feel-tab:focus-visible { outline: 3px solid #2f6fed; outline-offset: 3px; }
+.feel :focus-visible { outline: 3px solid #2f6fed; outline-offset: 3px; }
 .feel [hidden] { display: none !important; }
 .feel-steps { list-style: none; counter-reset: s; margin: 0 0 28px; padding: 0; }
 .feel-steps li { counter-increment: s; position: relative; padding: 0 0 22px 48px; }
@@ -32,18 +32,41 @@
 .feel-wishes input:checked + span { background: #1d2433; border-color: #1d2433; color: #fff; }
 .feel-wishes input:focus-visible + span { outline: 3px solid #2f6fed; outline-offset: 3px; }
 .feel-small { margin-top: 40px !important; font-size: 12px; line-height: 1.8; color: #6b7384; }
-/* どのページからでも感想まで行ける入口。感想の欄が見えている間は隠す */
-.feel-tab { position: fixed; left: 20px; bottom: 22px; z-index: 70; padding: 14px 22px; border-radius: 999px; background: #1d2433; color: #fff; border: 2px solid #fff; font: 700 15px/1.4 'Noto Sans JP', sans-serif; text-decoration: none; box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .55); transition: opacity .3s, transform .3s, visibility .3s; }
-.feel-tab:hover { background: #2f3a52; color: #fff; }
-.feel-tab.off { opacity: 0; visibility: hidden; transform: translateY(12px); }
+/* 右下の3択（2026-12-22）。どのページでもいつも出しておき、いちばん下の感想の欄が見えている間だけ隠す */
+.feel-fab { position: fixed; right: 20px; bottom: 20px; z-index: 80; font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0; color: #1d2433; transition: opacity .3s, transform .3s, visibility .3s; }
+.feel-fab.off { opacity: 0; visibility: hidden; transform: translateY(16px); }
+.ff-card { position: relative; box-sizing: border-box; width: 232px; padding: 14px 14px 10px; background: #fff; border: 1px solid #d9dde5; border-radius: 16px; box-shadow: 0 16px 40px -14px rgba(0, 0, 0, .45); }
+.ff-ttl { margin: 0 26px 10px 2px !important; font-size: 14px; font-weight: 900; line-height: 1.5; }
+.ff-min { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #eef0f4; color: #5a6375; font: 700 16px/28px sans-serif; cursor: pointer; }
+.ff-min:hover { background: #dfe3ea; }
+.ff-btns { display: grid; gap: 7px; }
+.feel-fab .ff-btns a { display: block; padding: 10px 12px; border: 2px solid #1d2433; border-radius: 10px; background: #fff; color: #1d2433; font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; transition: background .2s, color .2s; }
+.feel-fab .ff-btns a[data-feel='good'] { background: #1d2433; color: #fff; }
+.feel-fab .ff-btns a:hover { background: #2f3a52; border-color: #2f3a52; color: #fff; }
+.feel-fab .ff-btns a[data-feel='no'] { border-color: #c5cad5; color: #5a6375; }
+.feel-fab .ff-btns a[data-feel='no']:hover { background: #5a6375; border-color: #5a6375; color: #fff; }
+.ff-note { margin: 8px 0 0 !important; font-size: 11px; line-height: 1.5; color: #6b7384; text-align: center; }
+.ff-open { display: none; width: 64px; height: 64px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #1d2433; color: #fff; font: 900 14px/1 'Noto Sans JP', sans-serif; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .55); }
+.ff-open:hover { background: #2f3a52; }
+.feel-fab.is-min .ff-card { display: none; }
+.feel-fab.is-min .ff-open { display: block; }
+.feel-fab :focus-visible { outline: 3px solid #2f6fed; outline-offset: 3px; }
+/* 右下は感想の場所にする（会社のサイト側の浮いているボタンは出さない） */
+body:has(.feel-fab) .float-cta, body:has(.feel-fab) .sg-float-cta { display: none !important; }
 /* 感想の欄では、会社のサイト側の「無料見積もり」ボタンを隠す（押すところを1つにする） */
 html.feel-on .float-cta { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (max-width: 860px) {
   .feel { padding: 56px 20px 72px; }
-  .feel-tab { left: 16px; bottom: 14px; }
+  .feel-fab { right: 10px; bottom: 10px; }
+  .ff-card { width: 196px; padding: 11px 11px 8px; border-radius: 14px; }
+  .ff-ttl { font-size: 13px; margin-bottom: 8px !important; }
+  .ff-btns { gap: 6px; }
+  .feel-fab .ff-btns a { padding: 8px 10px; font-size: 13px; }
+  .ff-note { font-size: 10px; margin-top: 6px !important; }
+  body:has(.sg-sp-bar) .feel-fab { bottom: 72px; }
   body:has(.feel) { padding-bottom: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .feel-tab, .feel-btns a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .feel-fab, .feel-btns a, .ff-btns a { transition: none; } }
 
 /* ありがとうページ（demo/thanks/） */
 .thanks { margin: 0; background: #fff; line-height: 1.7; }

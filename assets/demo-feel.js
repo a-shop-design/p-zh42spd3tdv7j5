@@ -11,11 +11,25 @@
       var a = e.target.closest('[data-feel]');
       if (a) tell(a.getAttribute('data-feel')); // このあと、ありがとうページへ移る
     });
-    // 「感想を選ぶ」は、少し読み進めてから出す。感想の欄が見えている間は隠す
-    var tab = document.querySelector('.feel-tab');
+    // 右下の3択（2026-12-22 大瀧さん案）。いつも出しておき、いちばん下の感想の欄が見えている間だけ隠す
+    var fab = document.querySelector('.feel-fab');
+    var KEY = 'jlFeelMin';
+    var mini = function (on) {
+      fab.classList.toggle('is-min', on);
+      try { sessionStorage.setItem(KEY, on ? '1' : ''); } catch (e) {}
+    };
+    if (fab) {
+      try { if (sessionStorage.getItem(KEY)) fab.classList.add('is-min'); } catch (e) {}
+      fab.addEventListener('click', function (e) {
+        var a = e.target.closest('[data-feel]');
+        if (a) return tell(a.getAttribute('data-feel'));
+        if (e.target.closest('.ff-min')) mini(true);
+        else if (e.target.closest('.ff-open')) mini(false);
+      });
+    }
     var place = function () {
       var top = box.getBoundingClientRect().top;
-      tab.classList.toggle('off', window.pageYOffset < window.innerHeight * 1.5 || top < window.innerHeight);
+      if (fab) fab.classList.toggle('off', top < window.innerHeight * 0.9);
       document.documentElement.classList.toggle('feel-on', top < window.innerHeight * 0.8);
     };
     window.addEventListener('scroll', place, { passive: true });
